@@ -2,20 +2,291 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>HiBrowLowLife Media — Official Creator Portal</title>
+  <title>HiBrowLowLife/TVDinnerReheat — Comedy Music Remix Studio</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Official media hub for HiBrowLowLife and TVDinnerReheat — original comedy music remixes, short-form video showcases, and creator publishing tools.">
+  <link rel="icon" type="image/png" href="./app_icon.png">
+  <link rel="apple-touch-icon" href="./app_icon.png">
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 48px auto; padding: 0 20px; line-height: 1.6; color: #222; }
-    a { color: #0969da; }
+    :root {
+      --bg: #0b0f19;
+      --surface: #131a2a;
+      --surface-2: #1a2338;
+      --border: #26324d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #fe2c55;
+      --accent-2: #25f4ee;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 15, 25, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(8px);
+    }
+    .nav {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.95rem;
+      flex-wrap: wrap;
+    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    main { max-width: 1080px; margin: 0 auto; padding: 36px 20px 64px; }
+    .hero {
+      background: linear-gradient(135deg, var(--surface) 0%, #19132b 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .hero img {
+      width: 112px;
+      height: 112px;
+      border-radius: 22px;
+      border: 2px solid var(--border);
+    }
+    .hero h1 { margin: 0 0 10px; font-size: 2rem; line-height: 1.2; }
+    .hero p { margin: 0 0 18px; color: var(--muted); max-width: 680px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface-2);
+    }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn:hover { opacity: 0.92; text-decoration: none; }
+    section { margin-top: 44px; }
+    h2 { font-size: 1.45rem; margin: 0 0 16px; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.12rem; }
+    .card p { margin: 0 0 12px; color: var(--muted); font-size: 0.95rem; }
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--accent-2);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .step-num {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    @media (max-width: 640px) {
+      .hero { grid-template-columns: 1fr; padding: 24px; }
+    }
   </style>
 </head>
 <body>
-  <h1>HiBrowLowLife Media</h1>
-  <p>Official website for <strong>HiBrowLowLife</strong> and <strong>TVDinnerReheat</strong> short-form video publishing and channel tools.</p>
-  <ul>
-    <li><a href="https://www.youtube.com/@TVDinnerReheat">TVDinnerReheat on YouTube</a></li>
-    <li><a href="https://www.youtube.com/@HiBrowLowLife">HiBrowLowLife on YouTube</a></li>
-  </ul>
-  <p><a href="./terms.html">Terms of Service</a> | <a href="./privacy.html">Privacy Policy</a></p>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="./index.html">
+        <img src="./app_icon.png" alt="HiBrowLowLife/TVDinnerReheat Icon">
+        <span>HiBrowLowLife / TVDinnerReheat</span>
+      </a>
+      <div class="nav-links">
+        <a href="#channels">Channels</a>
+        <a href="#remixes">Featured Remixes</a>
+        <a href="#workflow">Publishing Workflow</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="./privacy.html">Privacy Policy</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img src="./app_icon.png" alt="HiBrowLowLife/TVDinnerReheat App Icon">
+      <div>
+        <h1>Original Comedy &amp; Pop-Culture Music Remixes</h1>
+        <p>HiBrowLowLife Media produces beat-matched musical remixes and vertical video edits from iconic TV, film, and retro-tech moments across YouTube and TikTok.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="https://www.tiktok.com/@tvdinner.hibrow" target="_blank" rel="noopener">Watch on TikTok (@tvdinner.hibrow)</a>
+          <a class="btn" href="https://www.youtube.com/@TVDinnerReheat" target="_blank" rel="noopener">YouTube: @TVDinnerReheat</a>
+          <a class="btn" href="https://www.youtube.com/@HiBrowLowLife" target="_blank" rel="noopener">YouTube: @HiBrowLowLife</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="channels">
+      <h2>Our Channels</h2>
+      <div class="grid-2">
+        <div class="card">
+          <span class="tag">Classic TV &amp; Sitcoms</span>
+          <h3>TVDinnerReheat</h3>
+          <p>Nostalgic 70s, 80s, and 90s sitcom vocal samples turned into original synth-pop, funk, and freestyle dance tracks with frame-accurate beat cuts.</p>
+          <a href="https://www.youtube.com/@TVDinnerReheat" target="_blank" rel="noopener">Visit @TVDinnerReheat on YouTube →</a>
+        </div>
+        <div class="card">
+          <span class="tag">Film, Comedy &amp; Retro Tech</span>
+          <h3>HiBrowLowLife</h3>
+          <p>High-energy comedy remixes, orchestral parodies, and Y2K/Windows XP nostalgia edits built with clean vocal isolation and custom musical arrangements.</p>
+          <a href="https://www.youtube.com/@HiBrowLowLife" target="_blank" rel="noopener">Visit @HiBrowLowLife on YouTube →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="remixes">
+      <h2>Featured Short-Form Remixes</h2>
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag">TVDinnerReheat</span>
+          <h3>Will &amp; Grace Thanksgiving Remix</h3>
+          <p>"Cher Hasn't Eaten Since the 70s!" — Fast-paced vocal-isolated synth remix with vertical speaker tracking and kinetic captions.</p>
+          <a href="https://www.youtube.com/shorts/_tkujVoYvTI" target="_blank" rel="noopener">Watch Short →</a>
+        </div>
+        <div class="card">
+          <span class="tag">HiBrowLowLife</span>
+          <h3>Melissa McCarthy — Spy (2015) Remix</h3>
+          <p>Hyper-kinetic action-comedy remix featuring 20+ rapid 9:16 B-roll cuts synchronized to an original 129 BPM beat grid.</p>
+          <a href="https://www.youtube.com/shorts/cM_kV-3Xvxs" target="_blank" rel="noopener">Watch Short →</a>
+        </div>
+        <div class="card">
+          <span class="tag">TVDinnerReheat</span>
+          <h3>The Golden Girls 80s Synth Remix</h3>
+          <p>Rose Nylund's 72-hour wait reimagined as an upbeat 80s synthwave anthem with carved instrumental vocal pockets.</p>
+          <a href="https://www.youtube.com/shorts/Kg-ZwoPb-Kw" target="_blank" rel="noopener">Watch Short →</a>
+        </div>
+        <div class="card">
+          <span class="tag">HiBrowLowLife</span>
+          <h3>Silent Night — Haunted Circus Brass</h3>
+          <p>An off-kilter holiday circus brass remix paired with rhythmic visual cuts and channel attribution.</p>
+          <a href="https://www.youtube.com/shorts/L3_no_19duY" target="_blank" rel="noopener">Watch Short →</a>
+        </div>
+        <div class="card">
+          <span class="tag">TVDinnerReheat</span>
+          <h3>Designing Women 80s Ballad Remix</h3>
+          <p>Julia Sugarbaker's iconic monologue set to an original 80s synth-ballad arrangement.</p>
+          <a href="https://www.youtube.com/shorts/Jb2iKKbicAE" target="_blank" rel="noopener">Watch Short →</a>
+        </div>
+        <div class="card">
+          <span class="tag">HiBrowLowLife</span>
+          <h3>BonziBUDDY on Windows XP (#Y2K)</h3>
+          <p>Retro-tech nostalgia remix celebrating classic 1999/XP desktop assistants with beat-synced visual edits.</p>
+          <a href="https://www.youtube.com/shorts/0nRSQhYG9xs" target="_blank" rel="noopener">Watch Short →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow">
+      <h2>Creator Publishing Workflow</h2>
+      <div class="steps">
+        <div class="card">
+          <div class="step-num">Step 1 — Connect</div>
+          <h3>TikTok Login Kit</h3>
+          <p>Creators authorize their TikTok account securely via OAuth2 PKCE (<code>user.info.basic</code>) to verify channel identity.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">Step 2 — Render</div>
+          <h3>9:16 Vertical Formatting</h3>
+          <p>Short-form MP4 clips are face-centered, captioned, and encoded to TikTok Studio specifications.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">Step 3 — Publish</div>
+          <h3>Content Posting API</h3>
+          <p>Authorized videos are uploaded via <code>FILE_UPLOAD</code> (<code>video.publish</code>) with explicit creator-selected privacy and caption settings.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>&copy; 2026 HiBrowLowLife Media &bull; Contact: <a href="mailto:josephdadey@gmail.com">josephdadey@gmail.com</a></div>
+      <div>
+        <a href="./terms.html">Terms of Service</a> &bull;
+        <a href="./privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
